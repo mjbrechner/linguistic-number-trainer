@@ -52,7 +52,16 @@ h3 {
     gap: 10px;
 }
 
-.language {
+#range-section {
+    position: absolute;
+    top: 40px;
+    right: 5px;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.menu-option {
     display: flex;
     align-items: center;
     justify-content: center;

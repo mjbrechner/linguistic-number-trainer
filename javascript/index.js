@@ -5,11 +5,18 @@
    let numberInQuestionItemUserAnswer;
    let numberInQuestionItemCorrectAnswer;
    let targetLanguage = "English";
+   let range = numberDictionary.length;
    let numberOfHints = 0;
    document.getElementById("language-english").style.outlineColor = "#8FA28A";
    document.getElementById("language-english").style.outlineColor = "#FFC570";
    document.getElementById("language-english").style.backgroundColor = "#FFE2AF";
    document.getElementById("language-english").style.outlineWidth = "3px";
+
+   document.getElementById("range-all").style.outlineColor = "#8FA28A";
+   document.getElementById("range-all").style.outlineColor = "#FFC570";
+   document.getElementById("range-all").style.backgroundColor = "#FFE2AF";
+   document.getElementById("range-all").style.outlineWidth = "3px";
+
    let numberOfQuestions = 1;
    let seconds = 0;
    let secondsTotal = 0;
@@ -55,8 +62,46 @@
       document.getElementById("language-japanese").style.outlineWidth = "3px";
    }
 
+   function rangeChange() {
+      document.getElementById("range-all").style.outlineColor = "#007979";
+      document.getElementById("range-1-10").style.outlineColor = "#007979";
+      document.getElementById("range-1-100").style.outlineColor = "#007979";
+      document.getElementById("range-all").style.backgroundColor = "#FFFAF3";
+      document.getElementById("range-1-10").style.backgroundColor = "#FFFAF3";
+      document.getElementById("range-1-100").style.backgroundColor = "#FFFAF3";
+      document.getElementById("range-all").style.outlineWidth = "2px";
+      document.getElementById("range-1-10").style.outlineWidth = "2px";
+      document.getElementById("range-1-100").style.outlineWidth = "2px";
+      inputBox.focus();
+   }
+
+   function rangeSelectAll() {
+      range = numberDictionary.length;
+      newQuestion(); // Reset the question if the range is changed.
+      document.getElementById("range-all").style.outlineColor = "#FFC570";
+      document.getElementById("range-all").style.backgroundColor = "#FFE2AF";
+      document.getElementById("range-all").style.outlineWidth = "3px";
+   }
+
+   function rangeSelect1_10() {
+      range = 10;
+      newQuestion(); // Reset the question if the range is changed.
+      document.getElementById("range-1-10").style.outlineColor = "#FFC570";
+      document.getElementById("range-1-10").style.backgroundColor = "#FFE2AF";
+      document.getElementById("range-1-10").style.outlineWidth = "3px";
+   }
+
+   function rangeSelect1_100() {
+      range = numberDictionary.length; // should be set at 100 once I actually add 100 options. Can't do that now or there will be null values.
+      newQuestion(); // Reset the question if the range is changed.
+      document.getElementById("range-1-100").style.outlineColor = "#FFC570";
+      document.getElementById("range-1-100").style.backgroundColor = "#FFE2AF";
+      document.getElementById("range-1-100").style.outlineWidth = "3px";
+   }
+
    function newQuestion() {
-      numberInQuestionItem = numberDictionary[Math.floor(Math.random() * numberDictionary.length)];
+      // numberInQuestionItem = numberDictionary[Math.floor(Math.random() * numberDictionary.length)]; back before range was an option
+      numberInQuestionItem = numberDictionary[Math.floor(Math.random() * range)];
       console.log(numberInQuestionItem.question);
       numberInQuestionItemUserAnswer = numberInQuestionItem.question;
       numberInQuestionItemCorrectAnswer = numberInQuestionItem.answer;
@@ -109,7 +154,7 @@
          hint = String(hint);
          hintHidden = "";
          for (let i = 0; i < hint.length; i++) {
-            if (hint[i] === `-` || hint[i] === ` `) { 
+            if (hint[i] === `-` || hint[i] === ` `) {
                hintHidden += hint[i]; // Don't ever hide hyphens or spaces
             } else {
                hintHidden += (Math.random() < 0.5) ? `?` : hint[i]; // Do randomly hide other characters

@@ -23,9 +23,15 @@
     </header>
 
     <div id="language-section">
-        <div class="language" id="language-english" onclick="languageChange(); languageSelectEnglish()">English</div>
-        <div class="language" id="language-spanish" onclick="languageChange(); languageSelectSpanish()">Español</div>
-        <div class="language" id="language-japanese" onclick="languageChange(); languageSelectJapanese()">日本語</div>
+        <div class="menu-option" id="language-english" onclick="languageChange(); languageSelectEnglish()">English</div>
+        <div class="menu-option" id="language-spanish" onclick="languageChange(); languageSelectSpanish()">Español</div>
+        <div class="menu-option" id="language-japanese" onclick="languageChange(); languageSelectJapanese()">日本語</div>
+    </div>
+
+    <div id="range-section">
+        <div class="menu-option" id="range-all" onclick="rangeChange(); rangeSelectAll()">all</div>
+        <div class="menu-option" id="range-1-10" onclick="rangeChange(); rangeSelect1_10()">1-10</div>
+        <div class="menu-option" id="range-1-100" onclick="rangeChange(); rangeSelect1_100()">1-100</div>
     </div>
 
     <main>
@@ -69,13 +75,14 @@
         </p>
     </footer>
 
-<div class="to-do" style="color: #a70c0c; font-size: 10px; font-weight: 700;"> To Do
+<div class="to-do" style="color: #a70c0c; font-size: 10px; font-weight: 700; display: flex; flex-direction: column; gap: 5px;"> To Do
     <ul style="width: 400px; margin: 0;">
         <li style="color: #a70c0c; font-weight: 700;">expand textarea to allow more characters to be typed and displayed.</li>
         <li style="color: #a70c0c; font-weight: 700;">add numbers to 100, and then 200, 300, 1000, 2000, etc.</li>
         <li style="color: #a70c0c; font-weight: 700;">add years, ordinal numbers, etc.</li>
-        <li style="color: #a70c0c; font-weight: 700;">add ability to choose number sets (e.g., 1-10, 1-100, 1st-10th).</li>
+        <li style="color: #a70c0c; font-weight: 700;">add ability to choose more number sets (e.g. 1st-10th and not just ranges).</li>
     </ul>
+    <button onclick="newQuestion()" style="color: #a70c0c; font-size: 10px; font-weight: 700; width: fit-content; align-self: center; border-radius: 3px; cursor: pointer;">New Question Tester</button>
 </div>
 
     <script src="javascript/number-dictionary.js" defer></script>
