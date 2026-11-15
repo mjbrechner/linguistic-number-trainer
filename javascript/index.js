@@ -39,6 +39,7 @@
       document.getElementById("language-spanish").style.outlineWidth = "2px";
       document.getElementById("language-japanese").style.outlineWidth = "2px";
       inputBox.focus();
+      resetMode();
    }
 
    function languageSelectEnglish() {
@@ -73,6 +74,7 @@
       document.getElementById("range-1-10").style.outlineWidth = "2px";
       document.getElementById("range-1-100").style.outlineWidth = "2px";
       inputBox.focus();
+      resetMode();
    }
 
    function rangeSelectAll() {
@@ -109,6 +111,19 @@
       numberInQuestionBox.innerText = numberInQuestionItemUserAnswer;
       numberOfQuestions++;
       resetTimer();
+   }
+
+   function resetMode() {
+      // This doesn't just reset a new question within the same mode, but effectively wipes out all progress upon switching modes and/or restarting.
+      numberOfHints = 0;
+      document.getElementById("hint-count-display").innerText = `Hints: ${numberOfHints}`;
+      numberOfQuestions = 1;
+      resetTimer();
+      userInputBox.placeholder = "";
+      seconds = 0;
+      secondsTotal = 0;
+      secondsAverage = 0;
+      document.getElementById("timer-average-display").innerText = `Time Average: ${secondsAverage}`;
    }
 
    function timerDisplay() {
