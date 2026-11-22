@@ -24,7 +24,6 @@
    let timerID = null;
    const numberInQuestionBox = document.querySelector("#number-in-question");
    const inputBox = document.querySelector("#input-area");
-   const userInputBox = document.querySelector("#input-area");
    const notificationBox = document.getElementById("notification-box");
 
 
@@ -119,7 +118,8 @@
       document.getElementById("hint-count-display").innerText = `Hints: ${numberOfHints}`;
       numberOfQuestions = 1;
       resetTimer();
-      userInputBox.placeholder = "";
+      inputBox.value = "";
+      inputBox.placeholder = "";
       seconds = 0;
       secondsTotal = 0;
       secondsAverage = 0;
@@ -182,15 +182,15 @@
       }
 
       // alert(hintHidden);
-      userInputBox.value = "";
-      userInputBox.placeholder = hintHidden;
-      userInputBox.focus();
+      inputBox.value = "";
+      inputBox.placeholder = hintHidden;
+      inputBox.focus();
    }
 
    function correctAnswer() {
       // alert(`Correct! You got this in ${seconds} seconds!`);
       notificationBox.style.visibility = "visible";
-      userInputBox.value = "";
+      inputBox.value = "";
 
       //Calculate average time
       secondsTotal = secondsTotal + seconds;
@@ -201,17 +201,17 @@
       newQuestion();
    }
 
-   userInputBox.addEventListener("keydown", (event) => {
+   inputBox.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
          event.preventDefault();
       }
    });
 
-   userInputBox.addEventListener("keyup", (event) => {
+   inputBox.addEventListener("keyup", (event) => {
       notificationBox.style.visibility = "hidden"; // Once a key is pressed, hide any remaining "Correct" notification.
-      userInputBox.placeholder = ""; // Once a key is pressed, hide any remaining placeholder text.
+      inputBox.placeholder = ""; // Once a key is pressed, hide any remaining placeholder text.
 
-      numberInQuestionItemUserAnswer = userInputBox.value;
+      numberInQuestionItemUserAnswer = inputBox.value;
 
       let rightAnswer;
       if (targetLanguage === "English") {
