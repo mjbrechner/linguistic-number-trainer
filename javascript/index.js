@@ -39,6 +39,7 @@
       document.getElementById("language-japanese").style.outlineWidth = "2px";
       inputBox.focus();
       resetMode();
+      newQuestion();
    }
 
    function languageSelectEnglish() {
