@@ -2,6 +2,7 @@
 
 
    let numberInQuestionItem;
+   let oldNumberInQuestionItem;
    let numberInQuestionItemUserAnswer;
    let numberInQuestionItemCorrectAnswer;
    let targetLanguage = "English";
@@ -103,8 +104,13 @@
 
    function newQuestion() {
       // numberInQuestionItem = numberDictionary[Math.floor(Math.random() * numberDictionary.length)]; back before range was an option
-      numberInQuestionItem = numberDictionary[Math.floor(Math.random() * range)];
-      console.log(numberInQuestionItem.question);
+
+      while (numberInQuestionItem === oldNumberInQuestionItem) { // As long as the newly created numberInQuestionItem matches the previous value, a new one needs to be generated. WARNING! IF range = 1, THIS WILL BREAK THE CODE!
+         numberInQuestionItem = numberDictionary[Math.floor(Math.random() * range)];
+         console.log(numberInQuestionItem.question);
+      }
+
+      oldNumberInQuestionItem = numberInQuestionItem; // The newly created numberInQuestionItem gets remembered as OldNumberInQuestionItem. This will prevent a repeat if a new item is generated.
       numberInQuestionItemUserAnswer = numberInQuestionItem.question;
       numberInQuestionItemCorrectAnswer = numberInQuestionItem.answer;
 
