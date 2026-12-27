@@ -220,6 +220,10 @@
 
       numberInQuestionItemUserAnswer = inputBox.value;
 
+      if (numberInQuestionItemUserAnswer === "todo" || numberInQuestionItemUserAnswer === "to do") { // Toggle visibility of To Do list
+         document.getElementById("to-do").style.display = "flex";
+      }
+
       let rightAnswer;
       if (targetLanguage === "English") {
          rightAnswer = numberInQuestionItem.answerEnglish;

@@ -316,9 +316,109 @@ const numberDictionary = [
 
     {
         "question": "40",
-        "answerEnglish": ["thirty"],
+        "answerEnglish": ["forty"],
         "answerJapanese": [""],
         "answerSpanish": ["cuarenta"],
         "range": "1-100"
+    },
+
+    {
+        "question": "41",
+        "answerEnglish": ["forty-one", "forty one", "fortyone"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cuarenta y uno", "cuarentayuno"],
+        "range": "1-100"
+    },
+
+    {
+        "question": "42",
+        "answerEnglish": ["forty-two", "forty two", "fortytwo"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cuarenta y dos", "cuarentaydos"],
+        "range": "1-100"
+    },
+
+    {
+        "question": "43",
+        "answerEnglish": ["forty-three", "forty three", "fortythree"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cuarenta y tres", "cuarentaytres"],
+        "range": "1-100"
+    },
+
+    {
+        "question": "44",
+        "answerEnglish": ["forty-four", "forty four", "fortyfour"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cuarenta y cuatro", "cuarentaycuatro"],
+        "range": "1-100"
+    },
+
+    {
+        "question": "45",
+        "answerEnglish": ["forty-five", "forty five", "fortyfive"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cuarenta y cinco", "cuarentaycinco"],
+        "range": "1-100"
+    },
+
+    {
+        "question": "46",
+        "answerEnglish": ["forty-six", "forty six", "fortysix"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cuarenta y seis", "cuarentayseis"],
+        "range": "1-100"
+    },
+
+    {
+        "question": "47",
+        "answerEnglish": ["forty-seven", "forty seven", "fortyseven"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cuarenta y siete", "cuarentaysiete"],
+        "range": "1-100"
+    },
+
+    {
+        "question": "48",
+        "answerEnglish": ["forty-eight", "forty eight", "fortyeight"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cuarenta y ocho", "cuarentayocho"],
+        "range": "1-100"
+    },
+
+    {
+        "question": "49",
+        "answerEnglish": ["forty-nine", "forty nine", "fortynine"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cuarenta y nueve", "cuarentaynueve"],
+        "range": "1-100"
+    },
+
+    {
+        "question": "50",
+        "answerEnglish": ["fifty"],
+        "answerJapanese": [""],
+        "answerSpanish": ["cincuenta"],
+        "range": "1-100"
     }
 ];
+
+
+const numberDictionaryTest = [
+
+    {
+        "question": "1",
+        "answerEnglish": ["test1"],
+        "answerJapanese": ["一", "いち", "ichi"],
+        "answerSpanish": ["uno"],
+        "range": "test"
+    },
+
+    {
+        "question": "2",
+        "answerEnglish": ["test2"],
+        "answerJapanese": ["二", "に", "ni"],
+        "answerSpanish": ["dos"],
+        "range": "test"
+    }
+]
