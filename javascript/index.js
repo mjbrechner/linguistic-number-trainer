@@ -219,6 +219,7 @@
       inputBox.placeholder = ""; // Once a key is pressed, hide any remaining placeholder text.
 
       numberInQuestionItemUserAnswer = inputBox.value;
+      numberInQuestionItemUserAnswer = numberInQuestionItemUserAnswer.replaceAll(` `, ``); // Gets rid of any spaces, which helps lessen the need for so many dictionary variations.
 
       if (numberInQuestionItemUserAnswer === "todo" || numberInQuestionItemUserAnswer === "to do") { // Toggle visibility of To Do list
          document.getElementById("to-do").style.display = "flex";
